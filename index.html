@@ -1,0 +1,140 @@
+<!--
+  File: index.html
+  Mô tả: Trang chúc mừng sinh nhật cho "Thanh Ngân" - sẵn dùng để up lên GitHub Pages.
+  Thay ảnh: đặt file ảnh tên `thanhngan.jpg` vào thư mục `images/` hoặc thay đường dẫn trong <img>.
+-->
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Chúc mừng sinh nhật Thanh Ngân 🎉</title>
+  <meta name="description" content="Trang chúc mừng sinh nhật dành tặng Thanh Ngân" />
+  <style>
+    :root{
+      --bg1:#ffecd2; --bg2:#fcb69f; --accent:#6a00f4; --card:#ffffffee;
+    }
+    html,body{height:100%;}
+    body{
+      margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial;
+      background: radial-gradient(circle at 10% 10%, var(--bg1), transparent 20%), linear-gradient(135deg,var(--bg2), #ffd1dc 60%);
+      display:flex;align-items:center;justify-content:center;padding:24px;
+      -webkit-font-smoothing:antialiased;
+    }
+    .card{
+      width:100%;max-width:920px;background:var(--card);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,0.12);
+      overflow:hidden;position:relative;border:1px solid rgba(255,255,255,0.6);
+      display:grid;grid-template-columns: 360px 1fr;gap:0;
+    }
+    @media (max-width:760px){.card{grid-template-columns:1fr;}}
+
+    .left{
+      background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02));padding:36px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    }
+    .avatar{
+      width:200px;height:200px;border-radius:50%;overflow:hidden;border:8px solid rgba(255,255,255,0.6);box-shadow:0 8px 20px rgba(0,0,0,0.12);background:linear-gradient(135deg,#fff,#eee);
+    }
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .name{margin-top:18px;font-size:28px;font-weight:700;color:var(--accent);text-align:center}
+    .age-note{margin-top:6px;color:#555}
+
+    .right{padding:40px;display:flex;flex-direction:column;gap:18px;}
+    h1{margin:0;font-size:30px;color:#333}
+    p.lead{margin:0;color:#444;line-height:1.45}
+    .message{background:linear-gradient(90deg,rgba(106,0,244,0.06),rgba(255,200,200,0.06));padding:18px;border-radius:12px;border:1px dashed rgba(106,0,244,0.12)}
+
+    .buttons{display:flex;gap:12px;margin-top:6px;flex-wrap:wrap}
+    .btn{padding:10px 14px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:var(--accent);color:white}
+    .btn-ghost{background:transparent;border:1px solid rgba(0,0,0,0.08)}
+
+    .decor{position:absolute;right:-80px;top:-80px;width:260px;height:260px;border-radius:50%;filter:blur(18px);opacity:0.12;background:conic-gradient(from 120deg,#ffd1dc,#ffe8a6,#cdeffd)}
+
+    footer{font-size:13px;color:#666;margin-top:auto}
+
+    /* confetti canvas fit */
+    canvas#confetti{position:absolute;inset:0;pointer-events:none}
+  </style>
+</head>
+<body>
+  <div class="card" role="main">
+    <div class="decor" aria-hidden></div>
+    <canvas id="confetti"></canvas>
+
+    <div class="left">
+      <div class="avatar" title="Ảnh Thanh Ngân">
+        <!-- Thay đường dẫn ảnh ở đây. Mặc định là images/thanhngan.jpg -->
+        <img src="images/thanhngan.jpg" alt="Thanh Ngân" onerror="this.src='https://via.placeholder.com/400x400?text=Thanh+Ng%C3%A2n'" />
+      </div>
+      <div class="name">Thanh Ngân</div>
+      <div class="age-note">Chúc mừng sinh nhật! 🎂</div>
+      <div style="margin-top:16px;color:#444;text-align:center;max-width:280px">Chúc bạn một tuổi mới thật nhiều niềm vui, sức khỏe, và những điều bất ngờ dễ thương.</div>
+    </div>
+
+    <div class="right">
+      <h1>Happy Birthday, Thanh Ngân! 🎉</h1>
+      <p class="lead">Gửi tới Ngân lời chúc ấm áp nhất: đi đến đâu cũng có nụ cười, đạt được những ước mơ đã ấp ủ, và luôn được yêu thương.</p>
+
+      <div class="message">
+        <strong>Lời nhắn đặc biệt:</strong>
+        <p style="margin:8px 0 0;">Hôm nay là ngày dành riêng cho bạn — hãy tận hưởng, ăn miếng bánh thật ngon và để ngày này còn lại kỉ niệm đẹp nhé!</p>
+      </div>
+
+      <div class="buttons">
+        <button class="btn btn-primary" id="celebrateBtn">Bắn pháo hoa ✨</button>
+        <button class="btn btn-ghost" id="downloadBtn">Tải ảnh/ảnh nền</button>
+        <a class="btn btn-ghost" href="#" id="shareBtn">Chia sẻ</a>
+      </div>
+
+      <div style="margin-top:8px;font-size:14px;color:#555">Gợi ý: đổi ảnh bằng cách upload file <code>images/thanhngan.jpg</code> vào repository của bạn trên GitHub (hoặc sửa đường dẫn trong &lt;img&gt;).</div>
+
+      <footer>Đã tạo với ♥ — Up file này làm <strong>index.html</strong> vào repository để hiển thị bằng GitHub Pages.</footer>
+    </div>
+  </div>
+
+  <script>
+    // Simple confetti particles on click
+    const canvas = document.getElementById('confetti');
+    const ctx = canvas.getContext('2d');
+    let W = canvas.width = window.innerWidth;
+    let H = canvas.height = window.innerHeight;
+
+    window.addEventListener('resize',()=>{W=canvas.width=window.innerWidth;H=canvas.height=window.innerHeight});
+
+    function rand(min,max){return Math.random()*(max-min)+min}
+    class Particle{
+      constructor(x,y){
+        this.x=x;this.y=y;this.vx=rand(-6,6);this.vy=rand(-10,-2);
+        this.size=rand(6,14);this.ttl=rand(60,140);this.age=0;this.rotate=rand(0,360);
+        this.color=['#ff6b6b','#ffd93d','#6a00f4','#7be495','#4da6ff'][Math.floor(rand(0,5))];
+      }
+      update(){this.vy+=0.3;this.x+=this.vx;this.y+=this.vy;this.age++}
+      draw(){ctx.save();ctx.translate(this.x,this.y);ctx.rotate(this.rotate*Math.PI/180);ctx.fillStyle=this.color;ctx.fillRect(-this.size/2,-this.size/2,this.size,this.size);ctx.restore()}
+    }
+
+    let parts=[];
+    function spawn(x,y,count=40){for(let i=0;i<count;i++)parts.push(new Particle(x,y))}
+
+    function loop(){ctx.clearRect(0,0,W,H);for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.update();p.draw();if(p.age>p.ttl||p.y>H+50)parts.splice(i,1)}requestAnimationFrame(loop)}
+    loop();
+
+    document.getElementById('celebrateBtn').addEventListener('click',e=>{const rect=e.target.getBoundingClientRect();spawn(rect.left+rect.width/2,rect.top+10,80)})
+
+    // Download avatar as PNG (simple canvas snapshot of avatar)
+    document.getElementById('downloadBtn').addEventListener('click',()=>{
+      const img = document.querySelector('.avatar img');
+      const a = document.createElement('a');
+      a.href = img.src;
+      a.download = 'thanhngan.jpg';
+      a.click();
+    });
+
+    // Share (copy URL) — for GitHub Pages user should have page URL
+    document.getElementById('shareBtn').addEventListener('click', (e)=>{
+      e.preventDefault();
+      const url = location.href;
+      navigator.clipboard?.writeText(url).then(()=>{alert('Đã copy link trang: '+url)}).catch(()=>{prompt('Copy link này:',url)});
+    });
+  </script>
+</body>
+</html>
